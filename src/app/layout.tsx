@@ -13,8 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Next.js Template",
-  description: "A minimal Next.js starter template",
+  title: "ProShot AI — Professional Profile Picture Generator",
+  description:
+    "Transform any photo into a professional headshot for LinkedIn, resumes, and business profiles using AI.",
 };
 
 export default function RootLayout({

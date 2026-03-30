@@ -1,10 +1,10 @@
-# Active Context: Next.js Starter Template
+# Active Context: ProShot AI — Professional Profile Picture Generator
 
 ## Current State
 
-**Template Status**: ✅ Ready for development
+**App Status**: ✅ Feature Complete — Professional Profile Picture Generator
 
-The template is a clean Next.js 16 starter with TypeScript and Tailwind CSS 4. It's ready for AI-assisted expansion to build any type of application.
+A full-featured AI-powered professional headshot generator. Users upload a photo, customize style/background/gender presentation, and the app calls fal.ai FLUX image-to-image to generate a polished professional photo for LinkedIn, resumes, etc.
 
 ## Recently Completed
 
@@ -14,74 +14,63 @@ The template is a clean Next.js 16 starter with TypeScript and Tailwind CSS 4. I
 - [x] ESLint configuration
 - [x] Memory bank documentation
 - [x] Recipe system for common features
+- [x] **ProShot AI — Professional Profile Picture Generator**
+  - Installed `@fal-ai/client` and `@fal-ai/server-proxy`
+  - Created `src/app/api/fal/proxy/route.ts` — fal.ai proxy (protects API key)
+  - Created `src/app/api/upload/route.ts` — uploads user image to fal.ai storage
+  - Created `src/app/api/generate/route.ts` — calls FLUX image-to-image model
+  - Created `src/components/ProfilePictureGenerator.tsx` — full multi-step UI
+  - Updated `src/app/page.tsx` to render the generator
+  - Updated `src/app/layout.tsx` with correct title/description
+  - Added `.env.local` with `FAL_KEY` placeholder
 
 ## Current Structure
 
 | File/Directory | Purpose | Status |
 |----------------|---------|--------|
-| `src/app/page.tsx` | Home page | ✅ Ready |
+| `src/app/page.tsx` | Home page (renders generator) | ✅ Ready |
 | `src/app/layout.tsx` | Root layout | ✅ Ready |
 | `src/app/globals.css` | Global styles | ✅ Ready |
+| `src/app/api/fal/proxy/route.ts` | fal.ai API proxy | ✅ Ready |
+| `src/app/api/upload/route.ts` | Image upload to fal.ai storage | ✅ Ready |
+| `src/app/api/generate/route.ts` | AI image generation endpoint | ✅ Ready |
+| `src/components/ProfilePictureGenerator.tsx` | Main UI component | ✅ Ready |
+| `.env.local` | Environment variables | ✅ Needs real FAL_KEY |
 | `.kilocode/` | AI context & recipes | ✅ Ready |
+
+## Architecture
+
+### User Flow
+1. **Upload** — Drag & drop or browse a photo (JPG/PNG/WEBP, max 10MB)
+2. **Customize** — Choose gender presentation, professional style (corporate/business casual/creative/medical/academic), and background (studio/gradient/office/outdoor/dark)
+3. **Generate** — Photo uploaded to fal.ai storage, then FLUX dev image-to-image generates the result
+4. **Result** — Before/after comparison, download button, "Try Different Style" and "New Photo" actions
+
+### API Routes
+- `POST /api/upload` — accepts FormData with `file`, uploads to fal.ai storage, returns `{ url }`
+- `POST /api/generate` — accepts `{ imageUrl, style, background, gender }`, calls `fal-ai/flux/dev/image-to-image`, returns `{ imageUrl }`
+- `GET|POST|PUT /api/fal/proxy` — fal.ai proxy for client-side calls (not currently used, kept for future)
+
+### AI Model
+- Model: `fal-ai/flux/dev/image-to-image`
+- Strength: 0.65 (preserves identity while applying style)
+- Steps: 28
+
+## Environment Variables Required
+
+| Variable | Description |
+|----------|-------------|
+| `FAL_KEY` | fal.ai API key from https://fal.ai/dashboard/keys |
 
 ## Current Focus
 
-The template is ready. Next steps depend on user requirements:
-
-1. What type of application to build
-2. What features are needed
-3. Design/branding preferences
-
-## Quick Start Guide
-
-### To add a new page:
-
-Create a file at `src/app/[route]/page.tsx`:
-```tsx
-export default function NewPage() {
-  return <div>New page content</div>;
-}
-```
-
-### To add components:
-
-Create `src/components/` directory and add components:
-```tsx
-// src/components/ui/Button.tsx
-export function Button({ children }: { children: React.ReactNode }) {
-  return <button className="px-4 py-2 bg-blue-600 text-white rounded">{children}</button>;
-}
-```
-
-### To add a database:
-
-Follow `.kilocode/recipes/add-database.md`
-
-### To add API routes:
-
-Create `src/app/api/[route]/route.ts`:
-```tsx
-import { NextResponse } from "next/server";
-
-export async function GET() {
-  return NextResponse.json({ message: "Hello" });
-}
-```
-
-## Available Recipes
-
-| Recipe | File | Use Case |
-|--------|------|----------|
-| Add Database | `.kilocode/recipes/add-database.md` | Data persistence with Drizzle + SQLite |
-
-## Pending Improvements
-
-- [ ] Add more recipes (auth, email, etc.)
-- [ ] Add example components
-- [ ] Add testing setup recipe
+App is feature-complete. To run:
+1. Add real `FAL_KEY` to `.env.local`
+2. `bun dev`
 
 ## Session History
 
 | Date | Changes |
 |------|---------|
 | Initial | Template created with base setup |
+| 2026-03-30 | Built ProShot AI — full professional profile picture generator with fal.ai FLUX |
